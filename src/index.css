@@ -1,0 +1,293 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* CSS Variables - Tema Light */
+:root {
+  /* Cores principais do projeto (fixas) */
+  --color-primary: #dc8621;
+  --color-primary-hover: #c4761d;
+  --color-primary-light: rgba(220, 134, 33, 0.1);
+  --color-secondary: #c48c4d;
+  --color-secondary-hover: #b17d44;
+  --color-secondary-light: rgba(196, 140, 77, 0.1);
+  
+  /* Cores de status (fixas) */
+  --color-success: #28a745;
+  --color-success-hover: #218838;
+  --color-success-light: rgba(40, 167, 69, 0.1);
+  --color-warning: #ffc107;
+  --color-warning-hover: #e0a800;
+  --color-warning-light: rgba(255, 193, 7, 0.1);
+  --color-danger: #dc3545;
+  --color-danger-hover: #c82333;
+  --color-danger-light: rgba(220, 53, 69, 0.1);
+  --color-info: #17a2b8;
+  --color-info-hover: #138496;
+  --color-info-light: rgba(23, 162, 184, 0.1);
+  
+  /* Cores do tema - Light Mode (padrão) */
+  --theme-bg: #fcf0d9;
+  --theme-bg-secondary: #f8f9fa;
+  --theme-surface: #f8f9fa;
+  --theme-surface-hover: #e9ecef;
+  --theme-surface-secondary: #ffffff;
+  --theme-border: #e0e0e0;
+  --theme-border-light: #f1f3f4;
+  --theme-text: #212529;
+  --theme-text-secondary: #6c757d;
+  --theme-text-muted: #999999;
+  --theme-text-inverse: #ffffff;
+  
+  /* Shadows e efeitos */
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+  --shadow-xl: 0 20px 25px rgba(0, 0, 0, 0.1);
+  --shadow-primary: 0 4px 8px rgba(220, 134, 33, 0.15);
+  --shadow-primary-lg: 0 8px 16px rgba(220, 134, 33, 0.2);
+  
+  /* Bordas e espaçamentos */
+  --border-radius-xs: 4px;
+  --border-radius-sm: 6px;
+  --border-radius: 8px;
+  --border-radius-md: 10px;
+  --border-radius-lg: 12px;
+  --border-radius-xl: 16px;
+  --border-radius-full: 50%;
+  
+  /* Transições */
+  --transition-fast: all 0.15s ease;
+  --transition: all 0.3s ease;
+  --transition-slow: all 0.5s ease;
+}
+
+/* CSS Variables - Tema Dark */
+.dark {
+  /* Cores do tema - Dark Mode */
+  --theme-bg: #040c11;
+  --theme-bg-secondary: #0a0a0a;
+  --theme-surface: #1a1a1a;
+  --theme-surface-hover: #2a2a2a;
+  --theme-surface-secondary: #151515;
+  --theme-border: #333333;
+  --theme-border-light: #2a2a2a;
+  --theme-text: #ffffff;
+  --theme-text-secondary: #cccccc;
+  --theme-text-muted: #888888;
+  --theme-text-inverse: #000000;
+  
+  /* Shadows adaptados para dark mode */
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.4);
+  --shadow-xl: 0 20px 25px rgba(0, 0, 0, 0.4);
+}
+
+/* Reset and Base Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--theme-bg);
+  color: var(--theme-text);
+  line-height: 1.6;
+  overflow-x: hidden;
+  transition: var(--transition);
+}
+
+#root {
+  min-height: 100vh;
+  width: 100%;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--theme-surface);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--theme-border);
+  border-radius: var(--border-radius-xs);
+  transition: var(--transition-fast);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-primary);
+}
+
+/* Custom Base Utilities */
+@layer base {
+  /* Text Colors */
+  .text-primary { color: var(--color-primary); }
+  .text-secondary { color: var(--color-secondary); }
+  .text-success { color: var(--color-success); }
+  .text-warning { color: var(--color-warning); }
+  .text-danger { color: var(--color-danger); }
+  .text-info { color: var(--color-info); }
+  .text-theme { color: var(--theme-text); }
+  .text-theme-secondary { color: var(--theme-text-secondary); }
+  .text-theme-muted { color: var(--theme-text-muted); }
+  .text-theme-inverse { color: var(--theme-text-inverse); }
+  
+  /* Background Colors */
+  .bg-theme { background-color: var(--theme-bg); }
+  .bg-theme-secondary { background-color: var(--theme-bg-secondary); }
+  .bg-surface { background-color: var(--theme-surface); }
+  .bg-surface-hover { background-color: var(--theme-surface-hover); }
+  .bg-surface-secondary { background-color: var(--theme-surface-secondary); }
+  .bg-primary { background-color: var(--color-primary); }
+  .bg-primary-light { background-color: var(--color-primary-light); }
+  .bg-secondary { background-color: var(--color-secondary); }
+  .bg-secondary-light { background-color: var(--color-secondary-light); }
+  .bg-success { background-color: var(--color-success); }
+  .bg-success-light { background-color: var(--color-success-light); }
+  .bg-warning { background-color: var(--color-warning); }
+  .bg-warning-light { background-color: var(--color-warning-light); }
+  .bg-danger { background-color: var(--color-danger); }
+  .bg-danger-light { background-color: var(--color-danger-light); }
+  .bg-info { background-color: var(--color-info); }
+  .bg-info-light { background-color: var(--color-info-light); }
+  
+  /* Border Colors */
+  .border-theme { border-color: var(--theme-border); }
+  .border-theme-light { border-color: var(--theme-border-light); }
+  .border-primary { border-color: var(--color-primary); }
+  .border-secondary { border-color: var(--color-secondary); }
+  .border-success { border-color: var(--color-success); }
+  .border-warning { border-color: var(--color-warning); }
+  .border-danger { border-color: var(--color-danger); }
+  .border-info { border-color: var(--color-info); }
+  
+  /* Hover States */
+  .hover\:bg-primary-hover:hover { background-color: var(--color-primary-hover); }
+  .hover\:bg-secondary-hover:hover { background-color: var(--color-secondary-hover); }
+  .hover\:bg-success-hover:hover { background-color: var(--color-success-hover); }
+  .hover\:bg-warning-hover:hover { background-color: var(--color-warning-hover); }
+  .hover\:bg-danger-hover:hover { background-color: var(--color-danger-hover); }
+  .hover\:bg-info-hover:hover { background-color: var(--color-info-hover); }
+  .hover\:bg-surface-hover:hover { background-color: var(--theme-surface-hover); }
+}
+
+/* Status Badges */
+.status-badge {
+  @apply px-3 py-1 text-xs font-semibold text-center inline-block;
+  border-radius: var(--border-radius-lg);
+  transition: var(--transition-fast);
+}
+
+.status-pending {
+  background-color: var(--color-warning-light);
+  color: var(--color-warning);
+}
+
+.status-approved {
+  background-color: var(--color-success-light);
+  color: var(--color-success);
+}
+
+.status-rejected {
+  background-color: var(--color-danger-light);
+  color: var(--color-danger);
+}
+
+.status-paid {
+  background-color: var(--color-success-light);
+  color: var(--color-success);
+}
+
+.status-overdue {
+  background-color: var(--color-danger-light);
+  color: var(--color-danger);
+}
+
+.status-info {
+  background-color: var(--color-info-light);
+  color: var(--color-info);
+}
+
+.status-primary {
+  background-color: var(--color-primary-light);
+  color: var(--color-primary);
+}
+
+.status-secondary {
+  background-color: var(--color-secondary-light);
+  color: var(--color-secondary);
+}
+
+/* Transaction styles */
+.transaction-income {
+  color: var(--color-success);
+  font-weight: 600;
+}
+
+.transaction-expense {
+  color: var(--color-danger);
+  font-weight: 600;
+}
+
+/* Loading Animation */
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.loading-spinner {
+  animation: spin 1s linear infinite;
+  color: var(--color-primary);
+}
+
+/* ApexCharts Theme */
+.apexcharts-canvas {
+  background: transparent !important;
+}
+
+.apexcharts-text {
+  fill: var(--theme-text) !important;
+}
+
+.apexcharts-legend-text {
+  color: var(--theme-text) !important;
+}
+
+.apexcharts-gridline {
+  stroke: var(--theme-border) !important;
+}
+
+.apexcharts-tooltip {
+  background: var(--theme-surface) !important;
+  border: 1px solid var(--theme-border) !important;
+  color: var(--theme-text) !important;
+  border-radius: var(--border-radius) !important;
+  box-shadow: var(--shadow-lg) !important;
+}
+
+.apexcharts-tooltip-title {
+  background: var(--theme-surface-hover) !important;
+  border-bottom: 1px solid var(--theme-border) !important;
+  color: var(--theme-text) !important;
+  padding: 8px 12px !important;
+  margin: 0 !important;
+  font-weight: 600 !important;
+}
+
+.apexcharts-tooltip-series-group {
+  background: transparent !important;
+  padding: 8px 12px !important;
+}
+
+.apexcharts-tooltip-marker {
+  border-radius: var(--border-radius-full) !important;
+}
