@@ -258,7 +258,7 @@ const Orcamentos = () => {
               className={`px-4 py-2 rounded-lg transition-colors ${
                 activePeriod === period
                   ? 'bg-primary text-white'
-                  : 'bg-surface-hover text-secondary hover:bg-surface border border-custom'
+                  : 'bg-surface-hover text-secondary hover:bg-surface '
               }`}
             >
               {period === '7d' ? '7 dias' : period === '30d' ? '30 dias' : period === '90d' ? '90 dias' : '1 ano'}
@@ -300,7 +300,7 @@ const Orcamentos = () => {
 
         {/* Gráficos */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <div className="bg-surface border border-custom rounded-xl p-6 hover:border-primary transition-colors">
+          <div className="bg-surface  rounded-xl p-6 transition-colors">
             <h3 className="text-white text-lg font-semibold mb-4">Status dos Orçamentos</h3>
             <Chart
               options={statusOptions}
@@ -309,7 +309,7 @@ const Orcamentos = () => {
               height={300}
             />
           </div>
-          <div className="bg-surface border border-custom rounded-xl p-6 hover:border-primary transition-colors">
+          <div className="bg-surface rounded-xl p-6  transition-colors">
             <h3 className="text-white text-lg font-semibold mb-4">Evolução Mensal</h3>
             <Chart
               options={evolucaoOptions}
@@ -323,7 +323,7 @@ const Orcamentos = () => {
           </div>
         </div>
 
-        <div className="bg-surface border border-custom rounded-xl p-6 hover:border-primary transition-colors">
+        <div className="bg-surface rounded-xl p-6 hover:border-primary transition-colors">
           <h3 className="text-white text-lg font-semibold mb-4">Valor por Categoria</h3>
           <Chart
             options={categoriaOptions}
@@ -337,24 +337,24 @@ const Orcamentos = () => {
         </div>
 
         {/* Tabela de Orçamentos */}
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200">
-          <div className="px-6 py-4 border-b border-gray-200">
-            <h3 className="text-lg font-semibold text-gray-900">Orçamentos</h3>
+        <div className="bg-theme-surface rounded-lg shadow-sm border border-theme-border hover:border-primary/20 transition-all duration-200">
+          <div className="px-6 py-4 border-b border-theme-border bg-theme-surface-hover">
+            <h3 className="text-lg font-semibold text-theme-text">Orçamentos</h3>
           </div>
           <div className="overflow-x-auto">
-            <table className="min-w-full divide-y divide-gray-200">
-              <thead className="bg-gray-50">
+            <table className="min-w-full divide-y divide-theme-border">
+              <thead className="bg-theme-surface-hover">
                 <tr>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Número</th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Cliente</th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Descrição</th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Valor</th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Validade</th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Ações</th>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-theme-text-secondary uppercase tracking-wider">Número</th>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-theme-text-secondary uppercase tracking-wider">Cliente</th>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-theme-text-secondary uppercase tracking-wider">Descrição</th>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-theme-text-secondary uppercase tracking-wider">Valor</th>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-theme-text-secondary uppercase tracking-wider">Validade</th>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-theme-text-secondary uppercase tracking-wider">Status</th>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-theme-text-secondary uppercase tracking-wider">Ações</th>
                 </tr>
               </thead>
-              <tbody id="orcamentos-table" className="bg-white divide-y divide-gray-200">
+              <tbody id="orcamentos-table" className="bg-theme-surface divide-y divide-theme-border">
                 {/* Populated by JavaScript */}
               </tbody>
             </table>
@@ -364,20 +364,20 @@ const Orcamentos = () => {
 
       {/* Modal Novo/Editar Orçamento */}
       {showModal && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-          <div className="bg-white rounded-xl p-6 w-full max-w-md">
-            <h3 className="text-lg font-semibold text-gray-900 mb-4">
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+          <div className="bg-theme-surface rounded-lg p-6 w-full max-w-md border border-theme-border">
+            <h3 className="text-lg font-semibold text-theme-text mb-4">
               {editingOrcamento ? 'Editar Orçamento' : 'Novo Orçamento'}
             </h3>
             <form onSubmit={editingOrcamento ? handleEditOrcamento : handleAddOrcamento}>
               <div className="space-y-4">
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">Cliente</label>
+                  <label className="block text-sm font-medium text-theme-text-secondary mb-2">Cliente</label>
                   <input
                     type="text"
                     value={newOrcamento.cliente}
                     onChange={(e) => setNewOrcamento({...newOrcamento, cliente: e.target.value})}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary"
+                    className="w-full px-3 py-2 border border-theme-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary bg-theme-surface text-theme-text placeholder-theme-text-muted"
                     required
                   />
                 </div>
@@ -447,13 +447,13 @@ const Orcamentos = () => {
 
       {/* Modal Visualizar Orçamento */}
       {showViewModal && selectedOrcamento && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-          <div className="bg-white rounded-xl p-6 w-full max-w-2xl">
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+          <div className="bg-theme-surface rounded-lg p-6 w-full max-w-2xl border border-theme-border">
             <div className="flex justify-between items-center mb-4">
-              <h3 className="text-lg font-semibold text-gray-900">Orçamento #{selectedOrcamento.numero}</h3>
+              <h3 className="text-lg font-semibold text-theme-text">Orçamento #{selectedOrcamento.numero}</h3>
               <button
                 onClick={() => setShowViewModal(false)}
-                className="text-gray-400 hover:text-gray-600"
+                className="text-theme-text-secondary hover:text-theme-text transition-colors"
               >
                 <X className="w-6 h-6" />
               </button>
@@ -461,32 +461,32 @@ const Orcamentos = () => {
             <div className="space-y-4">
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-medium text-gray-700">Cliente</label>
-                  <p className="text-gray-900">{selectedOrcamento.cliente}</p>
+                  <label className="block text-sm font-medium text-theme-text-secondary">Cliente</label>
+                  <p className="text-theme-text">{selectedOrcamento.cliente}</p>
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-gray-700">Valor</label>
-                  <p className="text-gray-900">{selectedOrcamento.valor}</p>
+                  <label className="block text-sm font-medium text-theme-text-secondary">Valor</label>
+                  <p className="text-theme-text">{selectedOrcamento.valor}</p>
                 </div>
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700">Descrição</label>
-                <p className="text-gray-900">{selectedOrcamento.descricao}</p>
+                <label className="block text-sm font-medium text-theme-text-secondary">Descrição</label>
+                <p className="text-theme-text">{selectedOrcamento.descricao}</p>
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-medium text-gray-700">Validade</label>
-                  <p className="text-gray-900">{selectedOrcamento.validade}</p>
+                  <label className="block text-sm font-medium text-theme-text-secondary">Validade</label>
+                  <p className="text-theme-text">{selectedOrcamento.validade}</p>
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-gray-700">Status</label>
+                  <label className="block text-sm font-medium text-theme-text-secondary">Status</label>
                   <StatusBadge status={selectedOrcamento.status} />
                 </div>
               </div>
               {selectedOrcamento.observacoes && (
                 <div>
-                  <label className="block text-sm font-medium text-gray-700">Observações</label>
-                  <p className="text-gray-900">{selectedOrcamento.observacoes}</p>
+                  <label className="block text-sm font-medium text-theme-text-secondary">Observações</label>
+                  <p className="text-theme-text">{selectedOrcamento.observacoes}</p>
                 </div>
               )}
             </div>

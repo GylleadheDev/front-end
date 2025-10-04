@@ -192,10 +192,11 @@ const Dashboard = () => {
       {/* Charts Section */}
       <section className="grid grid-cols-1 xl:grid-cols-3 gap-6 mb-8">
         {/* Fluxo de Caixa Chart */}
-        <div className="xl:col-span-2 bg-surface border  rounded-xl p-6 hover:border-primary transition-colors">
+        <div className="xl:col-span-2 bg-theme-surface border border-theme-border rounded-lg p-6 
+          hover:border-primary/20 hover:shadow-sm transition-all duration-200">
           <div className="flex justify-between items-center mb-6">
             <h3 className="text-theme-text text-lg font-semibold">Fluxo de Caixa</h3>
-            <p className="text-secondary text-sm">Entradas vs Saídas</p>
+            <p className="text-theme-text-secondary text-sm">Entradas vs Saídas</p>
           </div>
           <Chart
             options={fluxoCaixaOptions}
@@ -217,10 +218,11 @@ const Dashboard = () => {
         </div>
 
         {/* Inadimplência Chart */}
-        <div className="bg-surface border border-custom rounded-xl p-6 hover:border-primary transition-colors">
+        <div className="bg-theme-surface border border-theme-border rounded-lg p-6 
+          hover:border-primary/20 hover:shadow-sm transition-all duration-200">
           <div className="flex justify-between items-center mb-6">
             <h3 className="text-theme-text text-lg font-semibold">Inadimplência</h3>
-            <p className="text-secondary text-sm">Distribuição por categoria</p>
+            <p className="text-theme-text-secondary text-sm">Distribuição por categoria</p>
           </div>
           <Chart
             options={inadimplenciaOptions}
@@ -234,27 +236,28 @@ const Dashboard = () => {
       {/* Tables Section */}
       <section className="grid grid-cols-1 xl:grid-cols-2 gap-6 mb-8">
         {/* Contas a Pagar/Receber */}
-        <div className="bg-surface border border-custom rounded-xl overflow-hidden hover:border-primary transition-colors">
-          <div className="flex justify-between items-center p-6 bg-surface-hover border-b border-custom">
+        <div className="bg-theme-surface border border-theme-border rounded-lg overflow-hidden 
+          hover:border-primary/20 hover:shadow-sm transition-all duration-200">
+          <div className="flex justify-between items-center p-6 bg-theme-surface-hover border-b border-theme-border">
             <h3 className="text-theme-text text-lg font-semibold">Contas a Pagar/Receber</h3>
-            <button className="p-2 hover:bg-surface rounded-lg transition-colors">
-              <Filter size={16} className="text-secondary" />
+            <button className="p-2 hover:bg-theme-surface rounded-lg transition-colors">
+              <Filter size={16} className="text-theme-text-secondary" />
             </button>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full">
-              <thead className="bg-surface-hover border-b border-custom">
+              <thead className="bg-theme-surface-hover border-b border-theme-border">
                 <tr>
-                  <th className="text-left p-4 text-secondary text-sm font-medium">Descrição</th>
-                  <th className="text-left p-4 text-secondary text-sm font-medium">Tipo</th>
-                  <th className="text-left p-4 text-secondary text-sm font-medium">Valor</th>
-                  <th className="text-left p-4 text-secondary text-sm font-medium">Vencimento</th>
-                  <th className="text-left p-4 text-secondary text-sm font-medium">Status</th>
+                  <th className="text-left p-4 text-theme-text-secondary text-sm font-medium">Descrição</th>
+                  <th className="text-left p-4 text-theme-text-secondary text-sm font-medium">Tipo</th>
+                  <th className="text-left p-4 text-theme-text-secondary text-sm font-medium">Valor</th>
+                  <th className="text-left p-4 text-theme-text-secondary text-sm font-medium">Vencimento</th>
+                  <th className="text-left p-4 text-theme-text-secondary text-sm font-medium">Status</th>
                 </tr>
               </thead>
               <tbody>
                 {mockContas.map((conta, index) => (
-                  <tr key={index} className="border-b border-custom hover:bg-surface-hover transition-colors">
+                  <tr key={index} className="border-b border-theme-border hover:bg-theme-surface-hover transition-colors">
                     <td className="p-4 text-theme-text text-sm">{conta.descricao}</td>
                     <td className="p-4 text-theme-text text-sm">{conta.tipo}</td>
                     <td className={`p-4 text-sm font-semibold ${conta.tipo === 'Receber' ? 'text-success' : 'text-danger'}`}>
@@ -272,27 +275,28 @@ const Dashboard = () => {
         </div>
 
         {/* Orçamentos */}
-        <div className="bg-surface border border-custom rounded-xl overflow-hidden hover:border-primary transition-colors">
-          <div className="flex justify-between items-center p-6 bg-surface-hover border-b border-custom">
+        <div className="bg-theme-surface border border-theme-border rounded-lg overflow-hidden 
+          hover:border-primary/20 hover:shadow-sm transition-all duration-200">
+          <div className="flex justify-between items-center p-6 bg-theme-surface-hover border-b border-theme-border">
             <h3 className="text-theme-text text-lg font-semibold">Orçamentos</h3>
-            <button className="p-2 hover:bg-surface rounded-lg transition-colors">
-              <Filter size={16} className="text-secondary" />
+            <button className="p-2 hover:bg-theme-surface rounded-lg transition-colors">
+              <Filter size={16} className="text-theme-text-secondary" />
             </button>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full">
-              <thead className="bg-surface-hover border-b border-custom">
+              <thead className="bg-theme-surface-hover border-b border-theme-border">
                 <tr>
-                  <th className="text-left p-4 text-secondary text-sm font-medium">Cliente</th>
-                  <th className="text-left p-4 text-secondary text-sm font-medium">Valor</th>
-                  <th className="text-left p-4 text-secondary text-sm font-medium">Data</th>
-                  <th className="text-left p-4 text-secondary text-sm font-medium">Status</th>
-                  <th className="text-left p-4 text-secondary text-sm font-medium">Ações</th>
+                  <th className="text-left p-4 text-theme-text-secondary text-sm font-medium">Cliente</th>
+                  <th className="text-left p-4 text-theme-text-secondary text-sm font-medium">Valor</th>
+                  <th className="text-left p-4 text-theme-text-secondary text-sm font-medium">Data</th>
+                  <th className="text-left p-4 text-theme-text-secondary text-sm font-medium">Status</th>
+                  <th className="text-left p-4 text-theme-text-secondary text-sm font-medium">Ações</th>
                 </tr>
               </thead>
               <tbody>
                 {mockOrcamentos.map((orcamento, index) => (
-                  <tr key={index} className="border-b border-custom hover:bg-surface-hover transition-colors">
+                  <tr key={index} className="border-b border-theme-border hover:bg-theme-surface-hover transition-colors">
                     <td className="p-4 text-theme-text text-sm">{orcamento.cliente}</td>
                     <td className="p-4 text-success text-sm font-semibold">{formatCurrency(orcamento.valor)}</td>
                     <td className="p-4 text-theme-text text-sm">{formatDate(orcamento.data)}</td>
@@ -301,10 +305,10 @@ const Dashboard = () => {
                     </td>
                     <td className="p-4">
                       <div className="flex gap-1">
-                        <button className="p-1 hover:bg-primary hover:text-theme-text rounded transition-colors">
+                        <button className="p-1.5 hover:bg-primary/10 hover:text-primary rounded-md transition-colors">
                           <Eye size={14} />
                         </button>
-                        <button className="p-1 hover:bg-primary hover:text-theme-text rounded transition-colors">
+                        <button className="p-1.5 hover:bg-primary/10 hover:text-primary rounded-md transition-colors">
                           <Edit size={14} />
                         </button>
                       </div>
@@ -319,29 +323,30 @@ const Dashboard = () => {
 
       {/* Ordens de Serviço Table */}
       <section>
-        <div className="bg-surface border border-custom rounded-xl overflow-hidden hover:border-primary transition-colors">
-          <div className="flex justify-between items-center p-6 bg-surface-hover border-b border-custom">
+        <div className="bg-theme-surface border border-theme-border rounded-lg overflow-hidden 
+          hover:border-primary/20 hover:shadow-sm transition-all duration-200">
+          <div className="flex justify-between items-center p-6 bg-theme-surface-hover border-b border-theme-border">
             <h3 className="text-theme-text text-lg font-semibold">Ordens de Serviço</h3>
-            <button className="p-2 hover:bg-surface rounded-lg transition-colors">
-              <Filter size={16} className="text-secondary" />
+            <button className="p-2 hover:bg-theme-surface rounded-lg transition-colors">
+              <Filter size={16} className="text-theme-text-secondary" />
             </button>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full">
-              <thead className="bg-surface-hover border-b border-custom">
+              <thead className="bg-theme-surface-hover border-b border-theme-border">
                 <tr>
-                  <th className="text-left p-4 text-secondary text-sm font-medium">O.S.</th>
-                  <th className="text-left p-4 text-secondary text-sm font-medium">Cliente</th>
-                  <th className="text-left p-4 text-secondary text-sm font-medium">Equipamento</th>
-                  <th className="text-left p-4 text-secondary text-sm font-medium">Tipo</th>
-                  <th className="text-left p-4 text-secondary text-sm font-medium">Valor</th>
-                  <th className="text-left p-4 text-secondary text-sm font-medium">Status</th>
-                  <th className="text-left p-4 text-secondary text-sm font-medium">Data</th>
+                  <th className="text-left p-4 text-theme-text-secondary text-sm font-medium">O.S.</th>
+                  <th className="text-left p-4 text-theme-text-secondary text-sm font-medium">Cliente</th>
+                  <th className="text-left p-4 text-theme-text-secondary text-sm font-medium">Equipamento</th>
+                  <th className="text-left p-4 text-theme-text-secondary text-sm font-medium">Tipo</th>
+                  <th className="text-left p-4 text-theme-text-secondary text-sm font-medium">Valor</th>
+                  <th className="text-left p-4 text-theme-text-secondary text-sm font-medium">Status</th>
+                  <th className="text-left p-4 text-theme-text-secondary text-sm font-medium">Data</th>
                 </tr>
               </thead>
               <tbody>
                 {mockOS.map((os, index) => (
-                  <tr key={index} className="border-b border-custom hover:bg-surface-hover transition-colors">
+                  <tr key={index} className="border-b border-theme-border hover:bg-theme-surface-hover transition-colors">
                     <td className="p-4 text-theme-text text-sm font-semibold">{os.os}</td>
                     <td className="p-4 text-theme-text text-sm">{os.cliente}</td>
                     <td className="p-4 text-theme-text text-sm">{os.equipamento}</td>

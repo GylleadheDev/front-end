@@ -265,7 +265,7 @@ const OrdensServico = () => {
               className={`px-4 py-2 rounded-lg transition-colors ${
                 activePeriod === period
                   ? 'bg-primary text-theme-text'
-                  : 'bg-surface-hover text-secondary hover:bg-surface border border-custom'
+                  : 'bg-surface-hover text-secondary hover:bg-surface '
               }`}
             >
               {period === '7d' ? '7 dias' : period === '30d' ? '30 dias' : period === '90d' ? '90 dias' : '1 ano'}
@@ -307,7 +307,7 @@ const OrdensServico = () => {
 
         {/* Gráficos */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <div className="bg-surface border border-custom rounded-xl p-6 hover:border-primary transition-colors">
+          <div className="bg-surface  rounded-xl p-6 hover:border-primary transition-colors">
             <h3 className="text-theme-text text-lg font-semibold mb-4">Status das O.S.</h3>
             <Chart
               options={statusOptions}
@@ -316,7 +316,7 @@ const OrdensServico = () => {
               height={300}
             />
           </div>
-          <div className="bg-surface border border-custom rounded-xl p-6 hover:border-primary transition-colors">
+          <div className="bg-surface  rounded-xl p-6 hover:border-primary transition-colors">
             <h3 className="text-theme-text text-lg font-semibold mb-4">Tipos de Serviço</h3>
             <Chart
               options={tiposOptions}
@@ -330,7 +330,7 @@ const OrdensServico = () => {
           </div>
         </div>
 
-        <div className="bg-surface border border-custom rounded-xl p-6 hover:border-primary transition-colors">
+        <div className="bg-surface  rounded-xl p-6 hover:border-primary transition-colors">
           <h3 className="text-theme-text text-lg font-semibold mb-4">Evolução Mensal</h3>
           <Chart
             options={evolucaoOptions}
@@ -347,8 +347,8 @@ const OrdensServico = () => {
         </div>
 
         {/* Tabela de O.S. */}
-        <div className="bg-surface border border-custom rounded-xl overflow-hidden hover:border-primary transition-colors">
-          <div className="flex justify-between items-center p-6 bg-surface-hover border-b border-custom">
+        <div className="bg-surface  rounded-xl overflow-hidden hover:border-primary transition-colors">
+          <div className="flex justify-between items-center p-6 bg-surface-hover bo">
             <h3 className="text-theme-text text-lg font-semibold">Ordens de Serviço</h3>
             <button className="p-2 hover:bg-surface rounded-lg transition-colors">
               <Filter size={16} className="text-secondary" />
@@ -356,7 +356,7 @@ const OrdensServico = () => {
           </div>
           <div className="overflow-x-auto">
             <table className="w-full">
-              <thead className="bg-surface-hover border-b border-custom">
+              <thead className="bg-surface-hover bo">
                 <tr>
                   <th className="text-left p-4 text-secondary text-sm font-medium">Número</th>
                   <th className="text-left p-4 text-secondary text-sm font-medium">Cliente</th>
@@ -370,7 +370,7 @@ const OrdensServico = () => {
               </thead>
               <tbody>
                 {ordensServicoData.table[activePeriod].map((os, index) => (
-                  <tr key={index} className="border-b border-custom hover:bg-surface-hover transition-colors">
+                  <tr key={index} className="bo hover:bg-surface-hover transition-colors">
                     <td className="p-4 text-theme-text text-sm">{os.numero}</td>
                     <td className="p-4 text-theme-text text-sm">{os.cliente}</td>
                     <td className="p-4 text-theme-text text-sm">{os.equipamento}</td>
@@ -434,7 +434,7 @@ const OrdensServico = () => {
       {/* Modal Novo/Editar O.S. */}
       {showModal && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-          <div className="bg-surface border border-custom rounded-xl p-6 w-full max-w-md max-h-[90vh] overflow-y-auto">
+          <div className="bg-surface  rounded-xl p-6 w-full max-w-md max-h-[90vh] overflow-y-auto">
             <h3 className="text-theme-text text-lg font-semibold mb-4">
               {editingOS ? 'Editar Ordem de Serviço' : 'Nova Ordem de Serviço'}
             </h3>
@@ -446,7 +446,7 @@ const OrdensServico = () => {
                     type="text"
                     value={newOS.cliente}
                     onChange={(e) => setNewOS({...newOS, cliente: e.target.value})}
-                    className="w-full px-3 py-2 bg-surface-hover border border-custom rounded-lg focus:outline-none focus:ring-2 focus:ring-primary text-theme-text placeholder-secondary"
+                    className="w-full px-3 py-2 bg-surface-hover  rounded-lg focus:outline-none focus:ring-2 focus:ring-primary text-theme-text placeholder-secondary"
                     required
                   />
                 </div>
@@ -456,7 +456,7 @@ const OrdensServico = () => {
                     type="text"
                     value={newOS.equipamento}
                     onChange={(e) => setNewOS({...newOS, equipamento: e.target.value})}
-                    className="w-full px-3 py-2 bg-surface-hover border border-custom rounded-lg focus:outline-none focus:ring-2 focus:ring-primary text-theme-text placeholder-secondary"
+                    className="w-full px-3 py-2 bg-surface-hover  rounded-lg focus:outline-none focus:ring-2 focus:ring-primary text-theme-text placeholder-secondary"
                     required
                   />
                 </div>
@@ -465,7 +465,7 @@ const OrdensServico = () => {
                   <select
                     value={newOS.tipo}
                     onChange={(e) => setNewOS({...newOS, tipo: e.target.value})}
-                    className="w-full px-3 py-2 bg-surface-hover border border-custom rounded-lg focus:outline-none focus:ring-2 focus:ring-primary text-theme-text"
+                    className="w-full px-3 py-2 bg-surface-hover  rounded-lg focus:outline-none focus:ring-2 focus:ring-primary text-theme-text"
                     required
                   >
                     <option value="">Selecione...</option>
@@ -481,7 +481,7 @@ const OrdensServico = () => {
                   <textarea
                     value={newOS.descricao}
                     onChange={(e) => setNewOS({...newOS, descricao: e.target.value})}
-                    className="w-full px-3 py-2 bg-surface-hover border border-custom rounded-lg focus:outline-none focus:ring-2 focus:ring-primary text-theme-text placeholder-secondary"
+                    className="w-full px-3 py-2 bg-surface-hover  rounded-lg focus:outline-none focus:ring-2 focus:ring-primary text-theme-text placeholder-secondary"
                     rows="3"
                     required
                   />
@@ -492,7 +492,7 @@ const OrdensServico = () => {
                     <select
                       value={newOS.prioridade}
                       onChange={(e) => setNewOS({...newOS, prioridade: e.target.value})}
-                      className="w-full px-3 py-2 bg-surface-hover border border-custom rounded-lg focus:outline-none focus:ring-2 focus:ring-primary text-theme-text"
+                      className="w-full px-3 py-2 bg-surface-hover  rounded-lg focus:outline-none focus:ring-2 focus:ring-primary text-theme-text"
                     >
                       <option value="Baixa">Baixa</option>
                       <option value="Normal">Normal</option>
@@ -506,7 +506,7 @@ const OrdensServico = () => {
                       type="text"
                       value={newOS.tecnico}
                       onChange={(e) => setNewOS({...newOS, tecnico: e.target.value})}
-                      className="w-full px-3 py-2 bg-surface-hover border border-custom rounded-lg focus:outline-none focus:ring-2 focus:ring-primary text-theme-text placeholder-secondary"
+                      className="w-full px-3 py-2 bg-surface-hover  rounded-lg focus:outline-none focus:ring-2 focus:ring-primary text-theme-text placeholder-secondary"
                       required
                     />
                   </div>
@@ -519,7 +519,7 @@ const OrdensServico = () => {
                     setShowModal(false);
                     setEditingOS(null);
                   }}
-                  className="px-4 py-2 text-secondary bg-surface-hover border border-custom rounded-lg hover:bg-surface transition-colors"
+                  className="px-4 py-2 text-secondary bg-surface-hover  rounded-lg hover:bg-surface transition-colors"
                 >
                   Cancelar
                 </button>
@@ -538,7 +538,7 @@ const OrdensServico = () => {
       {/* Modal Visualizar O.S. */}
       {showViewModal && selectedOS && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-          <div className="bg-surface border border-custom rounded-xl p-6 w-full max-w-2xl max-h-[90vh] overflow-y-auto">
+          <div className="bg-surface  rounded-xl p-6 w-full max-w-2xl max-h-[90vh] overflow-y-auto">
             <div className="flex justify-between items-center mb-4">
               <h3 className="text-theme-text text-lg font-semibold">O.S. #{selectedOS.numero}</h3>
               <button
@@ -596,7 +596,7 @@ const OrdensServico = () => {
               </button>
               <button
                 onClick={() => setShowViewModal(false)}
-                className="px-4 py-2 text-secondary bg-surface-hover border border-custom rounded-lg hover:bg-surface transition-colors"
+                className="px-4 py-2 text-secondary bg-surface-hover  rounded-lg hover:bg-surface transition-colors"
               >
                 Fechar
               </button>

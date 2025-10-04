@@ -78,8 +78,12 @@ export default {
       },
       transitionDuration: {
         'fast': '150ms',
-        'DEFAULT': '300ms',
-        'slow': '500ms',
+        'DEFAULT': '200ms',
+        'slow': '400ms',
+      },
+      transitionTimingFunction: {
+        'DEFAULT': 'cubic-bezier(0.4, 0, 0.2, 1)',
+        'smooth': 'cubic-bezier(0.25, 0.46, 0.45, 0.94)',
       },
       animation: {
         'float': 'float 6s ease-in-out infinite',

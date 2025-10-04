@@ -87,7 +87,7 @@ const UserDropdown = () => {
 
       {/* Dropdown */}
       {isOpen && (
-        <div className="absolute right-0 mt-2 w-64 bg-surface border border-custom rounded-xl shadow-lg z-50">
+        <div className="absolute right-0 mt-4 w-64 bg-surface  rounded-xl shadow-lg z-50">
           {/* Header do dropdown */}
           <div className="p-4 border-b border-custom">
             <div className="flex items-center space-x-3">

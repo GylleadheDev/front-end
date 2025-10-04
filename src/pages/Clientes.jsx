@@ -190,20 +190,23 @@ const Clientes = () => {
     <Layout title="Clientes" subtitle="Gestão completa de clientes">
       <div className="space-y-6">
         {/* Header Actions */}
-        <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between">
+        <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
           <div></div>
-          <div className="flex items-center space-x-4 mt-4 lg:mt-0">
-            <button className="flex items-center px-4 py-2 bg-primary text-theme-text rounded-lg hover:bg-primary/80 transition-colors">
+          <div className="flex flex-wrap items-center gap-3">
+            <button className="flex items-center px-4 py-2 bg-primary text-white rounded-lg 
+              hover:bg-primary/90 transition-all duration-200 text-sm">
               <Filter className="w-4 h-4 mr-2" />
               Filtros
             </button>
-            <button className="flex items-center px-4 py-2 bg-secondary text-theme-text rounded-lg hover:bg-secondary/80 transition-colors">
+            <button className="flex items-center px-4 py-2 bg-secondary text-white rounded-lg 
+              hover:bg-secondary/90 transition-all duration-200 text-sm">
               <Download className="w-4 h-4 mr-2" />
               Exportar
             </button>
             <button 
               onClick={() => setShowModal(true)}
-              className="flex items-center px-4 py-2 bg-success text-theme-text rounded-lg hover:bg-success/80 transition-colors"
+              className="flex items-center px-4 py-2 bg-success text-white rounded-lg 
+                hover:bg-success/90 transition-all duration-200 text-sm"
             >
               <Plus className="w-4 h-4 mr-2" />
               Novo Cliente
@@ -212,16 +215,16 @@ const Clientes = () => {
         </div>
 
         {/* Filtros */}
-        <div className="flex flex-col lg:flex-row lg:items-center space-y-4 lg:space-y-0 lg:space-x-4">
-          <div className="flex space-x-2">
+        <div className="flex flex-col lg:flex-row lg:items-center gap-4">
+          <div className="flex flex-wrap gap-2">
             {['7d', '30d', '90d', '1y'].map(period => (
               <button
                 key={period}
                 onClick={() => setActivePeriod(period)}
-                className={`px-4 py-2 rounded-lg transition-colors ${
+                className={`px-4 py-2 rounded-lg transition-all duration-200 text-sm ${
                   activePeriod === period
-                    ? 'bg-primary text-theme-text'
-                    : 'bg-theme-surface-hover text-theme-text-secondary hover:bg-theme-surface border border-theme-border'
+                    ? 'bg-primary text-white shadow-sm'
+                    : 'bg-theme-surface text-theme-text-secondary hover:bg-theme-surface-hover border border-theme-border'
                 }`}
               >
                 {period === '7d' ? '7 dias' : period === '30d' ? '30 dias' : period === '90d' ? '90 dias' : '1 ano'}
@@ -229,13 +232,15 @@ const Clientes = () => {
             ))}
           </div>
           <div className="relative flex-1 max-w-md">
-            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-secondary w-4 h-4" />
+            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-theme-text-secondary w-4 h-4" />
             <input
               type="text"
               placeholder="Buscar clientes..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full pl-10 pr-4 py-2 bg-theme-surface border border-theme-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary text-theme-text placeholder-theme-text-secondary"
+              className="w-full pl-10 pr-4 py-2 bg-theme-surface border border-theme-border rounded-lg 
+                focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary 
+                text-theme-text placeholder-theme-text-muted transition-all duration-200"
             />
           </div>
         </div>
@@ -274,7 +279,8 @@ const Clientes = () => {
 
         {/* Gráficos */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <div className="bg-surface border border-custom rounded-xl p-6 hover:border-primary transition-colors">
+          <div className="bg-theme-surface border border-theme-border rounded-lg p-6 
+            hover:border-primary/20 hover:shadow-sm transition-all duration-200">
             <h3 className="text-theme-text text-lg font-semibold mb-4">Distribuição por Segmento</h3>
             <Chart
               options={segmentoOptions}
@@ -283,7 +289,8 @@ const Clientes = () => {
               height={300}
             />
           </div>
-          <div className="bg-surface border border-custom rounded-xl p-6 hover:border-primary transition-colors">
+          <div className="bg-theme-surface border border-theme-border rounded-lg p-6 
+            hover:border-primary/20 hover:shadow-sm transition-all duration-200">
             <h3 className="text-theme-text text-lg font-semibold mb-4">Top 5 Clientes por Receita</h3>
             <Chart
               options={topClientesOptions}
@@ -297,7 +304,8 @@ const Clientes = () => {
           </div>
         </div>
 
-        <div className="bg-surface border border-custom rounded-xl p-6 hover:border-primary transition-colors">
+        <div className="bg-theme-surface border border-theme-border rounded-lg p-6 
+          hover:border-primary/20 hover:shadow-sm transition-all duration-200">
           <h3 className="text-theme-text text-lg font-semibold mb-4">Novos Clientes por Mês</h3>
           <Chart
             options={novosClientesOptions}
@@ -311,10 +319,11 @@ const Clientes = () => {
         </div>
 
         {/* Grid de Clientes */}
-        <div className="bg-surface border border-custom rounded-xl p-6 hover:border-primary transition-colors">
-          <div className="flex justify-between items-center mb-6">
+        <div className="bg-theme-surface border border-theme-border rounded-lg p-6 
+          hover:border-primary/20 hover:shadow-sm transition-all duration-200">
+          <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-6 gap-4">
             <h3 className="text-theme-text text-lg font-semibold">Clientes</h3>
-            <div className="text-sm text-secondary">
+            <div className="text-sm text-theme-text-secondary">
               {clientesData.clientes[activePeriod].filter(cliente => 
                 !searchTerm || 
                 cliente.nome.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -323,7 +332,7 @@ const Clientes = () => {
               ).length} clientes encontrados
             </div>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
             {clientesData.clientes[activePeriod]
               .filter(cliente => 
                 !searchTerm || 
@@ -332,42 +341,46 @@ const Clientes = () => {
                 cliente.segmento.toLowerCase().includes(searchTerm.toLowerCase())
               )
               .map(cliente => (
-                <div key={cliente.id} className="bg-surface-hover rounded-xl border border-custom p-6 hover:border-primary transition-colors">
+                <div key={cliente.id} className="bg-theme-surface-hover rounded-lg border border-theme-border p-6 
+                  hover:border-primary/20 hover:shadow-sm transition-all duration-200 group">
                   <div className="flex justify-between items-start mb-4">
-                    <div>
-                      <h3 className="text-theme-text text-lg font-semibold">{cliente.nome}</h3>
-                      <p className="text-secondary">{cliente.empresa}</p>
+                    <div className="min-w-0 flex-1">
+                      <h3 className="text-theme-text text-lg font-semibold truncate">{cliente.nome}</h3>
+                      <p className="text-theme-text-secondary truncate">{cliente.empresa}</p>
                     </div>
-                    <span className={`inline-flex px-2 py-1 text-md font-semibold rounded-md ${getSegmentoColor(cliente.segmento)}`}>
+                    <span className={`inline-flex px-2.5 py-1 text-xs font-medium rounded-md shrink-0 ml-3 ${getSegmentoColor(cliente.segmento)}`}>
                       {cliente.segmento}
                     </span>
                   </div>
                   <div className="space-y-2 mb-4">
-                    <div className="flex items-center text-sm text-secondary">
-                      <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <div className="flex items-center text-sm text-theme-text-secondary">
+                      <svg className="w-4 h-4 mr-2 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
                       </svg>
-                      {cliente.email}
+                      <span className="truncate">{cliente.email}</span>
                     </div>
-                    <div className="flex items-center text-sm text-secondary">
-                      <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <div className="flex items-center text-sm text-theme-text-secondary">
+                      <svg className="w-4 h-4 mr-2 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
                       </svg>
                       {cliente.telefone}
                     </div>
                   </div>
                   <div className="flex justify-between items-center">
-                    <div className="text-sm text-secondary">
+                    <div className="text-sm text-theme-text-secondary">
                       <span className="font-medium text-theme-text">Receita:</span> R$ {cliente.receita}
                     </div>
-                    <div className="flex space-x-2">
-                      <button onClick={() => viewCliente(cliente.id)} className="text-blue-400 hover:text-blue-300">
+                    <div className="flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+                      <button onClick={() => viewCliente(cliente.id)} 
+                        className="p-1.5 text-primary hover:bg-primary/10 rounded-md transition-colors">
                         <Eye size={16} />
                       </button>
-                      <button onClick={() => editCliente(cliente.id)} className="text-green-400 hover:text-green-300">
+                      <button onClick={() => editCliente(cliente.id)} 
+                        className="p-1.5 text-success hover:bg-success/10 rounded-md transition-colors">
                         <Edit size={16} />
                       </button>
-                      <button onClick={() => removeCliente(cliente.id)} className="text-red-400 hover:text-red-300">
+                      <button onClick={() => removeCliente(cliente.id)} 
+                        className="p-1.5 text-danger hover:bg-danger/10 rounded-md transition-colors">
                         <Trash2 size={16} />
                       </button>
                     </div>

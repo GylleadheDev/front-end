@@ -80,21 +80,25 @@ const Sidebar = ({ mobileMenuOpen, setMobileMenuOpen }) => {
         fixed top-0 left-0 z-40 w-64 h-screen bg-theme-surface transition-transform duration-300 ease-in-out
         ${mobileMenuOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}
       `}>
-        <div className="flex flex-col h-full">
+        <div className="flex flex-col h-screen">
           {/* Logo Section */}
-          <div className="p-6 border-b border-theme-border">
+          <div className="p-4 lg:p-6 border-b border-theme-border flex-shrink-0">
             <div className="flex items-center gap-3">
               {/* Logo Icon */}
-             <img src="/ksg-logo.png" alt="Logo" className="w-14 h-14 rounded-lg backdrop-filter bg-white" />
-              <div>
-                <h1 className="text-theme-text text-xl font-bold">KSG</h1>
-                <p className="text-theme-text-secondary text-sm">Sistema de gestão</p>
+              <img 
+                src="/ksg-logo.png" 
+                alt="Logo" 
+                className="w-12 h-12 lg:w-14 lg:h-14 rounded-lg backdrop-filter bg-white flex-shrink-0 object-cover" 
+              />
+              <div className="min-w-0 flex-1">
+                <h1 className="text-theme-text text-lg lg:text-xl font-bold truncate">KSG</h1>
+                <p className="text-theme-text-secondary text-xs lg:text-sm truncate">Sistema de gestão</p>
               </div>
             </div>
           </div>
 
           {/* Navigation */}
-          <nav className="flex-1 p-4">
+          <nav className="flex-1 p-4 overflow-y-auto">
             <ul className="space-y-1">
               {menuItems.map((item) => {
                 const Icon = item.icon;
@@ -137,11 +141,11 @@ const Sidebar = ({ mobileMenuOpen, setMobileMenuOpen }) => {
           </nav>
 
           {/* Bottom Section */}
-          <div className="p-4 space-y-4">
+          <div className="p-4 space-y-3 lg:space-y-4 flex-shrink-0">
             {/* System Status */}
             <div className="bg-theme-surface-hover rounded-lg p-3">
               <div className="flex items-center justify-between">
-                <span className="text-theme-text-secondary text-sm font-medium">Sistema</span>
+                <span className="text-theme-text-secondary text-xs lg:text-sm font-medium">Sistema</span>
                 <div className="flex items-center gap-2">
                   <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
                   <span className="text-green-500 text-xs font-medium">Online</span>
@@ -154,10 +158,10 @@ const Sidebar = ({ mobileMenuOpen, setMobileMenuOpen }) => {
             <Link
               to="/ajuda"
               onClick={() => setMobileMenuOpen(false)}
-              className="flex items-center gap-3 px-4 py-3 text-theme-text-secondary hover:text-theme-text hover:bg-theme-surface-hover rounded-lg transition-colors"
+              className="flex items-center gap-3 px-4 py-2 lg:py-3 text-theme-text-secondary hover:text-theme-text hover:bg-theme-surface-hover rounded-lg transition-colors"
             >
-              <HelpCircle size={20} />
-              <span className="font-medium">Ajuda & Suporte</span>
+              <HelpCircle size={18} className="lg:w-5 lg:h-5" />
+              <span className="font-medium text-sm lg:text-base">Ajuda & Suporte</span>
             </Link>
           </div>
         </div>

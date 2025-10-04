@@ -27,26 +27,26 @@
   --color-info-light: rgba(23, 162, 184, 0.1);
   
   /* Cores do tema - Light Mode (padrão) */
-  --theme-bg: #fcf0d9;
-  --theme-bg-secondary: #f8f9fa;
-  --theme-surface: #f8f9fa;
-  --theme-surface-hover: #e9ecef;
-  --theme-surface-secondary: #ffffff;
-  --theme-border: #e0e0e0;
-  --theme-border-light: #f1f3f4;
-  --theme-text: #212529;
-  --theme-text-secondary: #6c757d;
-  --theme-text-muted: #999999;
+  --theme-bg: #fafafa;
+  --theme-bg-secondary: #ffffff;
+  --theme-surface: #ffffff;
+  --theme-surface-hover: #f8fafc;
+  --theme-surface-secondary: #f1f5f9;
+  --theme-border: #f0e6d2; /* Laranja muito suave */
+  --theme-border-light: #f7f1e8; /* Ainda mais suave */
+  --theme-text: #1e293b;
+  --theme-text-secondary: #64748b;
+  --theme-text-muted: #94a3b8;
   --theme-text-inverse: #ffffff;
   
   /* Shadows e efeitos */
-  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.05);
-  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
-  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
-  --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.03);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.07);
+  --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.08);
   --shadow-xl: 0 20px 25px rgba(0, 0, 0, 0.1);
-  --shadow-primary: 0 4px 8px rgba(220, 134, 33, 0.15);
-  --shadow-primary-lg: 0 8px 16px rgba(220, 134, 33, 0.2);
+  --shadow-primary: 0 4px 8px rgba(220, 134, 33, 0.1);
+  --shadow-primary-lg: 0 8px 16px rgba(220, 134, 33, 0.12);
   
   /* Bordas e espaçamentos */
   --border-radius-xs: 4px;
@@ -58,9 +58,9 @@
   --border-radius-full: 50%;
   
   /* Transições */
-  --transition-fast: all 0.15s ease;
-  --transition: all 0.3s ease;
-  --transition-slow: all 0.5s ease;
+  --transition-fast: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 /* CSS Variables - Tema Dark */

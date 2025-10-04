@@ -142,7 +142,7 @@ const Financeiro = () => {
               className={`px-4 py-2 rounded-lg transition-colors ${
                 activePeriod === period
                   ? 'bg-primary text-theme-text'
-                  : 'bg-surface-hover text-secondary hover:bg-surface border border-custom'
+                  : 'bg-theme-surface-hover text-theme-text-secondary hover:bg-theme-surface border border-theme-border'
               }`}
             >
               {period === '7d' ? '7 dias' : period === '30d' ? '30 dias' : period === '90d' ? '90 dias' : '1 ano'}
@@ -184,7 +184,7 @@ const Financeiro = () => {
 
         {/* Gráficos */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <div className="bg-surface border border-custom rounded-xl p-6 hover:border-primary transition-colors">
+          <div className="bg-theme-surface border border-theme-border rounded-lg p-6 hover:border-primary/20 hover:shadow-sm transition-all duration-200">
             <h3 className="text-theme-text text-lg font-semibold mb-4">Evolução Financeira</h3>
             <Chart
               options={evolucaoOptions}
@@ -202,7 +202,7 @@ const Financeiro = () => {
               height={300}
             />
           </div>
-          <div className="bg-surface border border-custom rounded-xl p-6 hover:border-primary transition-colors">
+          <div className="bg-theme-surface border border-theme-border rounded-lg p-6 hover:border-primary/20 hover:shadow-sm transition-all duration-200">
             <h3 className="text-theme-text text-lg font-semibold mb-4">Categorias de Despesas</h3>
             <Chart
               options={categoriasOptions}
@@ -213,7 +213,7 @@ const Financeiro = () => {
           </div>
         </div>
 
-        <div className="bg-surface border border-custom rounded-xl p-6 hover:border-primary transition-colors">
+        <div className="bg-theme-surface border border-theme-border rounded-lg p-6 hover:border-primary/20 hover:shadow-sm transition-all duration-200">
           <h3 className="text-theme-text text-lg font-semibold mb-4">Comparativo Mensal</h3>
           <Chart
             options={comparativoOptions}
@@ -235,21 +235,21 @@ const Financeiro = () => {
         {/* Tabelas */}
         <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
           {/* Contas a Receber */}
-          <div className="bg-surface border border-custom rounded-xl overflow-hidden hover:border-primary transition-colors">
-            <div className="flex justify-between items-center p-6 bg-surface-hover border-b border-custom">
+          <div className="bg-theme-surface border border-theme-border rounded-lg overflow-hidden hover:border-primary/20 hover:shadow-sm transition-all duration-200">
+            <div className="flex justify-between items-center p-6 bg-theme-surface-hover border-b border-theme-border">
               <h3 className="text-theme-text text-lg font-semibold">Contas a Receber</h3>
-              <button className="p-2 hover:bg-surface rounded-lg transition-colors">
-                <Filter size={16} className="text-secondary" />
+              <button className="p-2 hover:bg-theme-surface rounded-lg transition-colors">
+                <Filter size={16} className="text-theme-text-secondary" />
               </button>
             </div>
             <div className="overflow-x-auto">
               <table className="w-full">
-                <thead className="bg-surface-hover border-b border-custom">
+                <thead className="bg-theme-surface-hover border-b border-theme-border">
                   <tr>
-                    <th className="text-left p-4 text-secondary text-sm font-medium">Cliente</th>
-                    <th className="text-left p-4 text-secondary text-sm font-medium">Descrição</th>
-                    <th className="text-left p-4 text-secondary text-sm font-medium">Valor</th>
-                    <th className="text-left p-4 text-secondary text-sm font-medium">Vencimento</th>
+                    <th className="text-left p-4 text-theme-text-secondary text-sm font-medium">Cliente</th>
+                    <th className="text-left p-4 text-theme-text-secondary text-sm font-medium">Descrição</th>
+                    <th className="text-left p-4 text-theme-text-secondary text-sm font-medium">Valor</th>
+                    <th className="text-left p-4 text-theme-text-secondary text-sm font-medium">Vencimento</th>
                     <th className="text-left p-4 text-secondary text-sm font-medium">Status</th>
                   </tr>
                 </thead>

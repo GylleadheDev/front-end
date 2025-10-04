@@ -5,9 +5,11 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && node scripts/post-build.js",
+    "build:simple": "vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "deploy:check": "npm run build && echo '✅ Build concluído! Verifique a pasta dist para os arquivos de configuração.'"
   },
   "dependencies": {
     "apexcharts": "^5.3.5",

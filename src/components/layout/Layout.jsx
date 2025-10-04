@@ -17,7 +17,7 @@ const Layout = ({ children, title, subtitle }) => {
         mobileMenuOpen={mobileMenuOpen}
         setMobileMenuOpen={setMobileMenuOpen}
       />
-      <main className="ml-0 lg:ml-64 mt-20 p-4 lg:p-8 transition-all duration-300 ease-in-out min-h-screen">
+      <main className="ml-0 lg:ml-64 mt-16 lg:mt-20 p-4 lg:p-8 transition-all duration-300 ease-in-out min-h-screen">
         {children}
       </main>
     </div>
